@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farkle — Setup</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout" style="justify-content:center;">
+
+    <div class="container" style="max-width:720px;">
+      <h1 class="title">🎲 Farkle — Setup Players</h1>
+
+      <p style="margin-top:6px;color:#5d3a19;">Add players and choose whether each is a human or a Bot. Click <strong>Start Game</strong> to begin.</p>
+
+      <div id="players-list" style="margin-top:10px;"></div>
+
+      <div style="display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap;">
+        <input id="new-name" placeholder="Player name" style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid #f0d7bd;">
+        <select id="new-type" style="padding:10px;border-radius:8px;border:1px solid #f0d7bd;">
+          <option value="human">Human</option>
+          <option value="ai">Bot</option>
+        </select>
+        <button id="add-player" class="btn">Add</button>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button id="start-btn" class="btn btn-green">Start Game</button>
+        <button id="reset-default" class="btn">Reset Defaults</button>
+        <div id="setup-msg" style="margin-top:6px;color:#b00;"></div>
+      </div>
+
+      <div style="margin-top:18px;" class="info-box">
+        <strong>How to Play</strong>
+        <ul style="margin:8px 0 0 18px;padding:0;">
+          <li>Goal: Be the first player to reach 10,000 points.</li>
+          <li>The beginning of each turn, the player rolls all 6 dice at once.</li>
+          <li>After every roll, the player may either end their turn and bank the score accumulated so far or continue their turn in hopes of getting more score and at the risk of losing it all.</li>
+          <li>If player decides to continue, atleast one scoring dice must be locked. Then the remaining dice can be re-rolled</li>
+          <li>Rolling limit: You may roll up to 3 times per turn. After the 3rd roll, you must bank.</li>
+          <li>If none of the dice score in any given throw, the player has "farkled" and all points for that turn are lost and play passes to the next player.</li>
+          <li>If all dice are scoring ("hot-dice"), the player gets an extra turn and the score accumulated so far is safe.</li>
+        </ul>
+        <strong style="display:block; margin-top:18px">Scoring Rules</strong>
+      <ul style="margin:8px 0 0 18px;padding:0;">
+        <li>6 of a kind → 3000</li>
+        <li>5 of a kind → 2000</li>
+        <li>4 of a kind → 1000</li>
+        <li>Straight (1-6) → 1500</li>
+        <li>Three pairs → 1500</li>
+        <li>4 + pair → 1500</li>
+        <li>Two triplets → 2500</li>
+        <li>Triple 1 → 300</li>
+        <li>Triple 2 → 200</li>
+        <li>Triple 3 → 300</li>
+        <li>Triple 4 → 400</li>
+        <li>Triple 5 → 500</li>
+        <li>Triple 6 → 600</li>
+        <li>Single 1 → 100</li>
+        <li>Single 5 → 50</li>
+      </ul>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let players = [];
+
+  function render() {
+    const list = document.getElementById('players-list');
+    list.innerHTML = '';
+    players.forEach((p, idx) => {
+      const el = document.createElement('div');
+      el.style = 'display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #f6e6d6;';
+      const left = document.createElement('div');
+      left.innerHTML = `<strong>${idx+1}. ${p.name}</strong> <span style="color:#6b4a2e;margin-left:8px;">(${p.type})</span>`;
+      const right = document.createElement('div');
+      right.innerHTML = `<button onclick='remove(${idx})' class='btn' style='padding:6px 8px;'>Remove</button>`;
+      el.appendChild(left);
+      el.appendChild(right);
+      list.appendChild(el);
+    });
+  }
+  function remove(i){ players.splice(i,1); render(); }
+
+  document.getElementById('add-player').addEventListener('click', ()=>{
+    const name = document.getElementById('new-name').value.trim();
+    const type = document.getElementById('new-type').value;
+    const msg = document.getElementById('setup-msg');
+    msg.innerText = '';
+    if(!name){ msg.innerText = "Enter name"; return; }
+    players.push({name, type});
+    document.getElementById('new-name').value = '';
+    render();
+  });
+
+  document.getElementById('start-btn').addEventListener('click', async ()=>{
+    const msg = document.getElementById('setup-msg'); msg.innerText = '';
+    if(players.length < 1){ msg.innerText = "Add at least one player"; return; }
+    const res = await fetch('/create_game', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({players})
+    });
+    const j = await res.json();
+    if(j.ok) location.href = "/game";
+    else msg.innerText = j.error || 'Error';
+  });
+
+  document.getElementById('reset-default').addEventListener('click', ()=>{
+    players = [{name:"You", type:"human"}, {name:"Bot", type:"ai"}]; render();
+  });
+
+  // default players
+  players = [{name:"You", type:"human"}, {name:"Bot", type:"ai"}];
+  render();
+</script>
+</body>
+</html>

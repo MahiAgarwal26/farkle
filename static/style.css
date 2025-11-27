@@ -1,0 +1,207 @@
+/* GLOBAL */
+body {
+  font-family: Inter, Roboto, sans-serif;
+  background: #fff8f1;
+  padding: 30px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.layout {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+/* MAIN GAME CONTAINER */
+.container {
+  width: 720px;
+  background: #ffffff;
+  padding: 22px 26px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(50, 30, 0, 0.08);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 250px;
+  background: #fff3e1;
+  padding: 20px;
+  border-radius: 14px;
+  height: fit-content;
+  box-shadow: 0 6px 20px rgba(80, 40, 0, 0.08);
+  border: 1px solid #ffe0b8;
+}
+
+.sidebar h2 {
+  margin-top: 0;
+}
+
+/* RULES LIST */
+.rules-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.rules-list li {
+  padding: 4px 0;
+  font-size: 15px;
+}
+
+/* TITLES */
+.title {
+  margin: 0;
+  margin-bottom: 8px;
+  color: #7d3e12;
+}
+
+/* DICE */
+.dice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 6px 0 18px;
+}
+
+.die {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(#fff, #fcefe2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(90, 40, 0, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease;
+}
+
+.die.selected {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 34px rgba(255, 140, 0, 0.25);
+  border: 2px solid rgba(255, 140, 0, 0.45);
+}
+
+/* BUTTONS */
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: #d07d29;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(150, 70, 0, 0.15);
+  transition: 0.2s;
+}
+
+.btn-green {
+  background: #3fa26f;
+}
+
+.btn-red {
+  background: #c44444;
+}
+
+/* INFO BOXES */
+.banner,
+.info-box {
+  margin: 10px 0;
+  padding: 12px;
+  background: #fff2dc;
+  border-radius: 8px;
+  border-left: 5px solid #d07d29;
+}
+
+.info-box.highlight {
+  border-left-color: #ff9800;
+  font-weight: 600;
+}
+
+/* ------------------------------- */
+/*       ⭐ MOBILE RESPONSIVE      */
+/* ------------------------------- */
+@media (max-width: 820px) {
+
+  body {
+    padding: 14px;
+  }
+
+  /* stack sidebar below game */
+  .layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-width: 520px;
+    order: 3;
+  }
+
+  /* buttons go full width */
+  .controls .btn {
+    width: 100%;
+    padding: 14px;
+    margin: 4px 0;
+    font-size: 1rem;
+  }
+
+  /* dice shrink */
+  .die {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .dice-row {
+    justify-content: center;
+  }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 480px) {
+  .container {
+    padding: 14px;
+  }
+
+  .die {
+    width: 46px;
+    height: 46px;
+    font-size: 18px;
+  }
+
+  .sidebar {
+    padding: 14px;
+  }
+}
+
+/* ULTRA SMALL (iPhone SE) */
+@media (max-width: 380px) {
+  .die {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .controls .btn {
+    font-size: 0.95rem;
+  }
+}

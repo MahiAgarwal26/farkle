@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farkle — Game</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="layout">
+
+    <!-- LEFT: Game Area -->
+    <div class="container main-area">
+      <h1 class="title">🎲 Farkle</h1>
+
+      <div id="players"></div>
+
+      <div id="turn-banner" class="banner"></div>
+
+      <div class="section">
+        <div class="section-title">Last Roll</div>
+        <div id="roll-area" class="dice-row"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Locked Dice</div>
+        <div id="locked-area" class="dice-row"></div>
+      </div>
+
+      <div class="controls">
+        <button id="roll-btn" class="btn">Roll</button>
+        <button id="lock-btn" class="btn">Lock Selected</button>
+        <button id="bank-btn" class="btn btn-green">Bank</button>
+        <button id="ack-btn" class="btn btn-red">Acknowledge</button>
+      </div>
+
+      <div id="valid-list" class="info-box"></div>
+      <div id="message" class="info-box highlight"></div>
+    </div>
+
+    <!-- RIGHT: Scoring Rules -->
+    <div class="sidebar">
+      <h2>Scoring Rules</h2>
+      <ul class="rules-list">
+        <li>6 of a kind → <strong>3000</strong></li>
+        <li>5 of a kind → <strong>2000</strong></li>
+        <li>4 of a kind → <strong>1000</strong></li>
+        <li>Straight (1-6) → <strong>1500</strong></li>
+        <li>Three pairs → <strong>1500</strong></li>
+        <li>4 + pair → <strong>1500</strong></li>
+        <li>Two triplets → <strong>2500</strong></li>
+        <li>Triple 1 → <strong>300</strong></li>
+        <li>Triple 2 → <strong>200</strong></li>
+        <li>Triple 3 → <strong>300</strong></li>
+        <li>Triple 4 → <strong>400</strong></li>
+        <li>Triple 5 → <strong>500</strong></li>
+        <li>Triple 6 → <strong>600</strong></li>
+        <li>Single 1 → <strong>100</strong></li>
+        <li>Single 5 → <strong>50</strong></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+
+</html>
